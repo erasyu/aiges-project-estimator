@@ -45,7 +45,7 @@ export function createEstimator(root) {
 
   const buildTypeStep = () => {
     const block = el('div', 'step')
-    block.append(heading('Какой проект нужен?', 'Выберите ближайший формат — дальше уточним детали.'))
+    block.append(heading('Какой проект нужен?', 'Выберите ближайший формат - дальше уточним детали.'))
 
     const grid = el('div', 'option-grid')
     projectTypes.forEach((item) => {
@@ -122,7 +122,7 @@ export function createEstimator(root) {
   const buildResultStep = () => {
     const estimate = calcEstimate(state)
     const block = el('div', 'step')
-    block.append(heading('Ориентировочная оценка', 'Цифры стартовые — точный бюджет собираем после короткого созвона.'))
+    block.append(heading('Ориентировочная оценка', 'Цифры стартовые - точный бюджет собираем после короткого созвона.'))
 
     if (!estimate) {
       block.append(el('p', 'muted', 'Сначала выберите тип проекта.'))
@@ -134,7 +134,7 @@ export function createEstimator(root) {
     result.innerHTML = `
       <div class="result-range">
         <p>Вилка бюджета</p>
-        <strong>${formatTenge(estimate.low)} — ${formatTenge(estimate.high)}</strong>
+        <strong>${formatTenge(estimate.low)} - ${formatTenge(estimate.high)}</strong>
       </div>
       <ul class="result-meta">
         <li><span>Формат</span><b>${estimate.type.title}</b></li>
@@ -173,7 +173,7 @@ export function createEstimator(root) {
       `Тип: ${estimate.type.title}`,
       `Опции: ${estimate.selected.map((f) => f.label).join(', ') || 'базовый состав'}`,
       `Темп: ${estimate.timeline.label}`,
-      `Ориентир: ${formatTenge(estimate.low)} — ${formatTenge(estimate.high)}`,
+      `Ориентир: ${formatTenge(estimate.low)} - ${formatTenge(estimate.high)}`,
       `Срок: от ${estimate.days} раб. дней`,
     ].join('\n')
 
